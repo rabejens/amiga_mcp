@@ -25,6 +25,8 @@ from .screenshot import save_screenshot, parse_palette
 from .copper import decode_copper_list, format_copper_list
 from .fsuae_rpc import FsuaeRpcClient
 from . import file_transfer
+import datetime
+from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
@@ -1188,10 +1190,14 @@ async def amiga_screenshot(window: str = "") -> str:
 
     if not scrdata_msgs and not scrrgb_msgs and not scrrle_msgs:
         return f"Got header ({scrinfo_msg['width']}x{scrinfo_msg['height']}x{scrinfo_msg['depth']}) but no pixel data"
-
-    path = save_screenshot(scrinfo_msg, scrdata_msgs,
-                           rgb_lines=scrrgb_msgs or None,
-                           rle_lines=scrrle_msgs or None)
+    shot_dir = Path("/tmp/amiga-screenshots")  
+    shot_dir.mkdir(exist_ok=True)  
+    ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")  
+    label = window.replace(" ", "_") if window else "screen"  
+    path = save_screenshot(scrinfo_msg, scrdata_msgs,  
+                        str(shot_dir / f"{label}_{ts}.png"),  
+                        rgb_lines=scrrgb_msgs or None,  
+                        rle_lines=scrrle_msgs or None)
     if scrrle_msgs:
         rows, kind = len(scrrle_msgs), "RLE"
     elif scrrgb_msgs:
