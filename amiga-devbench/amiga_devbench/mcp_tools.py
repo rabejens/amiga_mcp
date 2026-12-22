@@ -39,7 +39,7 @@ _fsuae_rpc: FsuaeRpcClient | None = None
 _emulator: Any = None  # EmulatorManager | RemoteEmulatorController | None
 _config: Any = None  # DevBenchConfig
 
-mcp = FastMCP("amiga-dev")
+mcp = FastMCP("amiga-dev", transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
 
 from .winuae_tools import register_winuae_tools
 register_winuae_tools(mcp)
