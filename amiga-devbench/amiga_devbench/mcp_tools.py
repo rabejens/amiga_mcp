@@ -25,6 +25,7 @@ from .screenshot import save_screenshot, parse_palette
 from .copper import decode_copper_list, format_copper_list
 from .fsuae_rpc import FsuaeRpcClient
 from . import file_transfer
+from mcp.server.transport_security import TransportSecuritySettings
 
 logger = logging.getLogger(__name__)
 
